@@ -381,11 +381,17 @@ def run_session(
             ],
         )
 
+        pending_tool_results = (
+            0  # track outstanding tool calls awaiting Claude's response
+        )
+        received_agent_message = False
+
         for event in stream:
             etype = event.type
 
             if etype == "agent.message":
                 # Print text content
+                received_agent_message = True
                 for block in event.content:
                     text = getattr(block, "text", None)
                     if text:
@@ -409,6 +415,7 @@ def run_session(
                         tool_result_content = f"Error running analysis: {e}"
                         tool_result_is_error = True
 
+                    pending_tool_results += 1
                     # Return tool result to the agent using the correct event type
                     client.beta.sessions.events.send(
                         session.id,
@@ -432,6 +439,13 @@ def run_session(
                 print(f"\n[Using tool: {tool_name}]", file=sys.stderr)
 
             elif etype == "session.status_idle":
+                # Only finish if Claude has responded after all tool results were sent.
+                # The first idle fires when the agent issues the tool call; we must wait
+                # for Claude to process the tool result and emit its agent.message before
+                # treating the session as done.
+                if pending_tool_results > 0 and not received_agent_message:
+                    # Claude is still processing the tool result — keep streaming
+                    continue
                 print("\n", file=sys.stderr)
                 print("Analysis complete.", file=sys.stderr)
                 break

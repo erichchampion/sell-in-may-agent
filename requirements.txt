@@ -6,7 +6,7 @@ anthropic>=0.49.0
 
 # ---- ML / Data ----
 # PyTorch: install CPU-only for inference (saves ~1GB; no GPU needed)
-torch>=2.2.0,<=2.7.0
+torch>=2.9.0
 numpy>=1.24.0,<2.0.0
 pandas>=2.0.0
 
