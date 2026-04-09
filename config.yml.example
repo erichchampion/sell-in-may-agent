@@ -1,0 +1,28 @@
+# Sell-in-May Agent Configuration
+# Copy this file to config.yml and fill in your API keys.
+# config.yml is excluded from git via .gitignore.
+#
+# All settings here can also be provided as environment variables (env vars
+# take precedence over this file).
+
+# ---- Required ----
+# Anthropic API key.  Also readable from the ANTHROPIC_API_KEY env var or .env file.
+# Get your key at: https://console.anthropic.com/settings/keys
+anthropicApiKey: "YOUR_ANTHROPIC_API_KEY_HERE"
+
+# ---- Optional: Macro-economic features ----
+# FRED API key enables yield-curve, unemployment, and credit-spread features.
+# Get a free key at: https://fred.stlouisfed.org/docs/api/api_key.html
+# Also readable from the FRED_API_KEY environment variable.
+fredAPIKey: "YOUR_FRED_API_KEY_HERE"
+
+# ---- Optional: Data provider preference ----
+# Options: "yahoo" | "stooq" | "auto"
+# "auto" tries Yahoo Finance first, falls back to Stooq on failure.
+dataProvider: "auto"
+
+# ---- Optional: Managed Agent / Environment IDs ----
+# Set these after the first run to reuse the same agent and environment
+# instead of creating new ones each time.
+# agentId: "agent_01..."
+# environmentId: "env_01..."
